@@ -68,7 +68,7 @@ async function autoSeedDatabase() {
     }
 }
 
-const MODEL_NAME = 'Qwen2-1.5B-Instruct';
+const MODEL_NAME = 'Reasoner v1';
 
 function generateToken() {
     return crypto.randomBytes(16).toString('hex');

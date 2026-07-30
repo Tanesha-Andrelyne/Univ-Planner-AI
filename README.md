@@ -30,7 +30,7 @@ AI Uni Planner is a student dashboard mock-up that combines basic academic track
 ## Tech Stack
 
 - **Backend:** Node.js, Express
-- **AI Engine:** GPT4All / LLM backend integration
+- **AI Engine:** GPT4All Local AI Server (`Reasoner v1`)
 - **Database & Auth:** Firebase Admin SDK
 - **Frontend:** Vanilla HTML, CSS, JavaScript, and Chart.js
 
@@ -43,6 +43,7 @@ If you wish to run this exhibition mockup on your local machine:
 ### 1. Prerequisites
 - **Node.js (v18 or higher recommended):** Because JavaScript runs everywhere now.
 - **Firebase Project Credentials:** Placed as `serviceAccountKey.json` in the root directory.
+- **GPT4All Application:** Needed for running the AI counselor locally on your machine without consuming cloud API budget.
 
 ### 2. Install Dependencies
 ```bash
@@ -52,13 +53,22 @@ npm install
 ### 3. Place Firebase Credentials
 Download your Firebase Admin SDK service account key JSON file, rename it to `serviceAccountKey.json`, and place it directly in the project root directory.
 
-### 4. Populate Mock Database (Optional)
+### 4. Setting Up Local AI (GPT4All)
+Because cloud tokens are expensive and local privacy is nice, this app uses GPT4All in local API mode:
+
+1. Download and install **GPT4All** from [gpt4all.io](https://gpt4all.io).
+2. Open GPT4All, open the model library, and select the model `Reasoner v1` (matching the `MODEL_NAME` specified in `server.js`).
+3. Open GPT4All **Settings** -> **Application** section.
+4. Toggle **Enable Local API Server** to **ON**. This enables the local REST API server at `http://localhost:4891`.
+5. Keep GPT4All open and running in local server mode while using the app.
+
+### 5. Populate Mock Database (Optional)
 To load the initial exhibition dataset (mock seminars, skills, electives):
 ```bash
 node populate_db.js
 ```
 
-### 5. Launch Server
+### 6. Launch Server
 ```bash
 node server.js
 ```
@@ -70,7 +80,7 @@ Navigate to `http://localhost:3000` in your web browser.
 ## Troubleshooting
 
 - **Server fails on start:** You likely forgot `serviceAccountKey.json` or placed it in the wrong folder.
-- **AI responses fail:** Ensure all local AI model weights or backend services are correctly initialized.
+- **AI responses say "Yikes, something broke":** Ensure GPT4All is running with the Local API Server enabled on port 4891 and the correct model (`Reasoner v1`) is loaded.
 - **Empty recommendation lists:** Run `node populate_db.js` to re-seed the local mock dataset.
 
 ---
